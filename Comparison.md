@@ -313,3 +313,92 @@ CAST ::BOOL519 F
 label518:
 RETURN ::BOOL519
 ```
+
+### Constant
+```papyrus
+bool function and_constant1 (bool a)
+  return false && a
+endfunction
+```
+#### CK
+```
+RETURN false
+```
+#### Caprica
+```
+ASSIGN ::temp0 False
+JUMPF ::temp0 label0
+ASSIGN ::temp0 a
+label0:
+RETURN ::temp0
+```
+#### Papyrith
+```
+RETURN FALSE
+```
+
+### Constant 2
+```papyrus
+bool function and_constant2 (bool a)
+  return a && false
+endfunction
+```
+#### CK
+```
+CAST ::temp266 a
+JUMPF ::temp266 label230
+CAST ::temp266 false
+label230:
+RETURN ::temp266
+```
+#### Caprica
+```
+ASSIGN ::temp0 a
+JUMPF ::temp0 label0
+ASSIGN ::temp0 False
+label0:
+RETURN ::temp0
+```
+#### Papyrith
+```
+RETURN FALSE
+```
+### Complex Optimization
+```papyrus
+bool function complex_optimization (bool a, bool b)
+  return (a || true) && (b || true)
+endfunction
+```
+#### CK
+```
+CAST ::temp267 a
+JUMPT ::temp267 label231
+CAST ::temp267 true
+label231:
+CAST ::temp269 ::temp267
+JUMPF ::temp269 label233
+CAST ::temp268 b
+JUMPT ::temp268 label232
+CAST ::temp268 true
+label232:
+CAST ::temp269 ::temp268
+label233:
+RETURN ::temp269
+```
+#### Caprica
+```
+ASSIGN ::temp0 a
+JUMPT ::temp0 label0
+ASSIGN ::temp0 True
+label0:
+JUMPF ::temp0 label1
+ASSIGN ::temp0 b
+JUMPT ::temp0 label1
+ASSIGN ::temp0 True
+label1:
+RETURN ::temp0
+```
+#### Papyrith
+```
+RETURN TRUE
+```
